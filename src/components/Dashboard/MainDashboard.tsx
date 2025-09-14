@@ -76,23 +76,12 @@ export const MainDashboard = () => {
         ))}
       </div>
       
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Traffic Map - Takes up 2/3 of the width */}
-        <div className="lg:col-span-2">
-          <TrafficMap />
-        </div>
-        
-        {/* Traffic Light Controls */}
-        <div className="space-y-6">
-          <div className="glass-panel p-4">
-            <h2 className="text-lg font-semibold text-foreground mb-4">Traffic Light Controls</h2>
-            <TrafficLightsGrid />
-          </div>
-        </div>
+      {/* Main Content - Heat Map */}
+      <div className="w-full">
+        <TrafficMap />
       </div>
       
-      {/* Camera Feeds */}
+      {/* Camera Feeds - Moved below heat map */}
       <div className="glass-panel p-6">
         <h2 className="text-lg font-semibold text-foreground mb-4">Live Camera Feeds</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -100,6 +89,12 @@ export const MainDashboard = () => {
             <CameraFeed key={index} {...feed} />
           ))}
         </div>
+      </div>
+      
+      {/* Traffic Light Controls */}
+      <div className="glass-panel p-4">
+        <h2 className="text-lg font-semibold text-foreground mb-4">Traffic Light Controls</h2>
+        <TrafficLightsGrid />
       </div>
       
       {/* Problem Statement Reference */}

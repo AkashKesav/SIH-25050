@@ -18,7 +18,7 @@ export const TrafficMap = () => {
         <img 
           src="/assets/traffic-heatmap.png" 
           alt="Traffic Heat Map showing congestion levels across the city"
-          className="w-full h-40 object-cover"
+          className="w-full h-32 object-cover"
         />
         
         {/* Overlay Controls */}
