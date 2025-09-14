@@ -105,7 +105,7 @@ export const MainDashboard = () => {
       {/* Problem Statement Reference */}
       <div className="glass-panel p-6">
         <h2 className="text-lg font-semibold text-foreground mb-4">Project Information</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="space-y-4">
             <div>
               <h3 className="text-sm font-medium text-primary mb-2">Problem Statement ID</h3>
@@ -122,10 +122,26 @@ export const MainDashboard = () => {
           </div>
           <div className="space-y-4">
             <div>
+              <h3 className="text-sm font-medium text-primary mb-2">Description</h3>
+              <p className="text-muted-foreground text-sm">
+                Design an AI-based traffic management system to optimize signal timings and reduce congestion in urban areas. 
+                The system should analyze real-time traffic data from cameras and IoT sensors to predict and mitigate bottlenecks.
+              </p>
+            </div>
+            <div>
               <h3 className="text-sm font-medium text-primary mb-2">Expected Outcome</h3>
               <p className="text-muted-foreground text-sm">
                 A software prototype reducing average commute time by 10% in a simulated urban environment, 
                 with a dashboard for traffic authorities to monitor and control signals.
+              </p>
+            </div>
+          </div>
+          <div className="space-y-4">
+            <div>
+              <h3 className="text-sm font-medium text-primary mb-2">Technical Feasibility</h3>
+              <p className="text-muted-foreground text-sm">
+                Uses computer vision (e.g., OpenCV) and reinforcement learning for traffic prediction, 
+                integrated with existing traffic camera networks.
               </p>
             </div>
             <div>
