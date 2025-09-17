@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run build:*)",
+      "Bash(venvScriptsactivate:*)",
+      "Bash(python:*)",
+      "Bash(npm run dev:*)",
+      "Bash(\"venv\\Scripts\\activate\")",
+      "Bash(./venv/Scripts/activate)",
+      "Bash(pip3 install:*)",
+      "Bash(pkill:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

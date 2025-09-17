@@ -5,9 +5,10 @@ interface CameraFeedProps {
   title: string;
   location: string;
   status?: 'online' | 'offline' | 'maintenance';
+  stream_url?: string;
 }
 
-export const CameraFeed = ({ title, location, status = 'online' }: CameraFeedProps) => {
+export const CameraFeed = ({ title, location, status = 'online', stream_url }: CameraFeedProps) => {
   const getStatusColor = () => {
     switch (status) {
       case 'online':
@@ -39,11 +40,20 @@ export const CameraFeed = ({ title, location, status = 'online' }: CameraFeedPro
       </div>
       
       <div className="relative rounded-lg overflow-hidden bg-gradient-glass border border-glass-border">
-        <img 
-          src="/assets/traffic-camera.png" 
-          alt={`Traffic camera feed from ${location}`}
-          className="w-full h-32 object-cover"
-        />
+        {status === 'online' && stream_url ? (
+          <iframe
+            src={stream_url}
+            title={title}
+            allow="autoplay; encrypted-media"
+            className="w-full h-32"
+          />
+        ) : (
+          <img 
+            src="/assets/traffic-camera.png" 
+            alt={`Traffic camera feed from ${location}`}
+            className="w-full h-32 object-cover"
+          />
+        )}
         
         {/* Camera Controls Overlay */}
         <div className="absolute inset-0 bg-black/20 opacity-0 hover:opacity-100 transition-smooth flex items-center justify-center">

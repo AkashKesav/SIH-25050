@@ -1,12 +1,19 @@
 import React from 'react';
-import { Car, Clock, MapPin, TrendingUp, Users, Zap, AlertTriangle, CheckCircle } from 'lucide-react';
+import { Car, Clock, MapPin, TrendingUp, AlertTriangle, CheckCircle } from 'lucide-react';
 import { DashboardHeader } from './Header';
 import { StatCard } from './StatCard';
 import { TrafficMap } from './TrafficMap';
 import { CameraFeed } from './CameraFeed';
 import { TrafficLightsGrid } from './TrafficLights';
+import { trafficAPI, CameraFeed as CameraFeedType } from '@/lib/api';
 
 export const MainDashboard = () => {
+  const [cameraFeeds, setCameraFeeds] = React.useState<CameraFeedType[]>([]);
+
+  React.useEffect(() => {
+    trafficAPI.getCameraFeeds().then(setCameraFeeds).catch(() => setCameraFeeds([]));
+  }, []);
+
   const stats = [
     {
       title: "Average Commute Time",
@@ -14,7 +21,7 @@ export const MainDashboard = () => {
       change: "-8.2%",
       changeType: "positive" as const,
       icon: Clock,
-      description: "10% reduction from AI optimization"
+      description: "City-wide average"
     },
     {
       title: "Active Intersections",
@@ -54,15 +61,8 @@ export const MainDashboard = () => {
       change: "+2.1%",
       changeType: "positive" as const,
       icon: CheckCircle,
-      description: "AI optimization active"
+      description: "Normal operations"
     }
-  ];
-
-  const cameraFeeds = [
-    { title: "Camera 1", location: "MG Road Junction", status: "online" as const },
-    { title: "Camera 2", location: "Brigade Road Cross", status: "online" as const },
-    { title: "Camera 3", location: "Whitefield Main", status: "maintenance" as const },
-    { title: "Camera 4", location: "Electronic City", status: "online" as const },
   ];
 
   return (
@@ -81,12 +81,12 @@ export const MainDashboard = () => {
         <TrafficMap />
       </div>
       
-      {/* Camera Feeds - Moved below heat map */}
+      {/* Camera Feeds */}
       <div className="glass-panel p-6">
         <h2 className="text-lg font-semibold text-foreground mb-4">Live Camera Feeds</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {cameraFeeds.map((feed, index) => (
-            <CameraFeed key={index} {...feed} />
+          {cameraFeeds.map((feed) => (
+            <CameraFeed key={feed.id} title={feed.id} location={feed.location} status={feed.status} stream_url={feed.stream_url} />
           ))}
         </div>
       </div>
@@ -96,59 +96,7 @@ export const MainDashboard = () => {
         <h2 className="text-lg font-semibold text-foreground mb-4">Traffic Light Controls</h2>
         <TrafficLightsGrid />
       </div>
-      
-      {/* Problem Statement Reference */}
-      <div className="glass-panel p-6">
-        <h2 className="text-lg font-semibold text-foreground mb-4">Project Information</h2>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="space-y-4">
-            <div>
-              <h3 className="text-sm font-medium text-primary mb-2">Problem Statement ID</h3>
-              <p className="text-2xl font-bold text-foreground">25050</p>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-primary mb-2">Title</h3>
-              <p className="text-foreground">Smart Traffic Management System for Urban Congestion</p>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-primary mb-2">Organization</h3>
-              <p className="text-muted-foreground">Government of Odisha - Electronics & IT Department</p>
-            </div>
-          </div>
-          <div className="space-y-4">
-            <div>
-              <h3 className="text-sm font-medium text-primary mb-2">Description</h3>
-              <p className="text-muted-foreground text-sm">
-                Design an AI-based traffic management system to optimize signal timings and reduce congestion in urban areas. 
-                The system should analyze real-time traffic data from cameras and IoT sensors to predict and mitigate bottlenecks.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-primary mb-2">Expected Outcome</h3>
-              <p className="text-muted-foreground text-sm">
-                A software prototype reducing average commute time by 10% in a simulated urban environment, 
-                with a dashboard for traffic authorities to monitor and control signals.
-              </p>
-            </div>
-          </div>
-          <div className="space-y-4">
-            <div>
-              <h3 className="text-sm font-medium text-primary mb-2">Technical Feasibility</h3>
-              <p className="text-muted-foreground text-sm">
-                Uses computer vision (e.g., OpenCV) and reinforcement learning for traffic prediction, 
-                integrated with existing traffic camera networks.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-sm font-medium text-primary mb-2">System Status</h3>
-              <div className="flex items-center space-x-2">
-                <Zap className="w-4 h-4 text-success" />
-                <span className="text-success font-medium">AI Optimization Active</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+
     </div>
   );
 };
